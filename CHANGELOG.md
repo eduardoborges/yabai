@@ -6,7 +6,17 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 ### Changed
-- Added support for macOS 27 Golden Gate, with scripting-addition patterns for both the arm64e and arm64e.x1 Dock binaries
+- With SIP enabled, triggering `space --focus` in quick succession could result in black desktop for several seconds [#2823](https://github.com/asmvik/yabai/issues/2823)
+- Fixed minor leak when using scratchpad assignment through window rules.
+- Fixed some missing calls to CFRelease causing minor leaks under specific conditions.
+- Fixed synthesized window focus event [#2816](https://github.com/asmvik/yabai/issues/2816) [#1355](https://github.com/asmvik/yabai/issues/1355)
+- Fixed mission control detection for macOS 27 Golden Gate [#2851](https://github.com/asmvik/yabai/issues/2851)
+- Apply macOS Tahoe compatibility fixes to macOS 27 Golden Gate
+- Fixed scripting-addition *add_space* pattern for macOS 26.6 Apple Silicon arm64 [#2799](https://github.com/asmvik/yabai/issues/2799)
+- Fixed minor memory leak on space destruction, and added a few missing null checks to SkyLight API calls [#2791](https://github.com/asmvik/yabai/issues/2791)
+
+### Fork only
+- Added scripting-addition support for macOS 27 Golden Gate, with patterns for both the arm64e and arm64e.x1 Dock binaries
 - Added support for macOS 27.2, which moved the scripting-addition targets and replaced *currentSpaceForDisplayUUID:*. Moving spaces between displays does not work on 27.2 [#2832](https://github.com/asmvik/yabai/issues/2832)
 - Fixed the Dock crashing when the scripting-addition gets a space that no longer exists [#2832](https://github.com/asmvik/yabai/issues/2832)
 - Removed support for Intel x86-64
@@ -14,8 +24,6 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Made space changes faster by skipping the AX query for the active display on single-display setups, not animating layouts that changed while the space was hidden, and not re-querying applications whose missing windows are on hidden spaces
 - Coalesced queued mouse-moved events
 - Fixed focus follows mouse staying disabled until restart when an application never sent the menu-closed notification
-- Fixed scripting-addition *add_space* pattern for macOS 26.6 Apple Silicon arm64 [#2799](https://github.com/asmvik/yabai/issues/2799)
-- Fixed minor memory leak on space destruction, and added a few missing null checks to SkyLight API calls [#2791](https://github.com/asmvik/yabai/issues/2791)
 
 ## [7.1.25] - 2026-05-08
 ### Changed
