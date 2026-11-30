@@ -16,6 +16,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Fixed minor memory leak on space destruction, and added a few missing null checks to SkyLight API calls [#2791](https://github.com/asmvik/yabai/issues/2791)
 
 ### Fork only
+- Fixed *window --space* doing nothing on macOS 27.3, where WindowManager rejects bridged window moves. Windows now move through the scripting-addition first [#2853](https://github.com/asmvik/yabai/issues/2853)
 - Added scripting-addition support for macOS 27 Golden Gate, with patterns for both the arm64e and arm64e.x1 Dock binaries
 - Added support for macOS 27.2, which moved the scripting-addition targets and replaced *currentSpaceForDisplayUUID:*. Moving spaces between displays does not work on 27.2 [#2832](https://github.com/asmvik/yabai/issues/2832)
 - Fixed the Dock crashing when the scripting-addition gets a space that no longer exists [#2832](https://github.com/asmvik/yabai/issues/2832)

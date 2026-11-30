@@ -25,6 +25,12 @@ bool workspace_use_macos_space_workaround(void)
     return os_version.majorVersion >= 15;
 }
 
+bool workspace_rejects_bridged_window_operations(void)
+{
+    NSOperatingSystemVersion os_version = [[NSProcessInfo processInfo] operatingSystemVersion];
+    return os_version.majorVersion == 27 && os_version.minorVersion >= 3;
+}
+
 void *workspace_application_create_running_ns_application(struct process *process)
 {
     return [[NSRunningApplication runningApplicationWithProcessIdentifier:process->pid] retain];

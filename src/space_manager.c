@@ -675,6 +675,14 @@ uint64_t space_manager_active_space(void)
 
 void space_manager_move_window_list_to_space(uint64_t sid, uint32_t *window_list, int window_count)
 {
+    //
+    // NOTE: WindowManager on macOS 27.3 rejects bridged window operations from clients,
+    // so the bridged move does nothing. A move sent from the Dock's connection through
+    // the scripting-addition still works.
+    //
+
+    if (workspace_rejects_bridged_window_operations() && scripting_addition_move_window_list_to_space(sid, window_list, window_count)) return;
+
     if (SLSPerformAsynchronousBridgedWindowManagementOperation) {
         CFArrayRef window_list_ref = cfarray_of_cfnumbers(window_list, sizeof(uint32_t), window_count, kCFNumberSInt32Type);
         Class cls = objc_getClass("SLSBridgedMoveWindowsToManagedSpaceOperation");
@@ -696,6 +704,8 @@ void space_manager_move_window_list_to_space(uint64_t sid, uint32_t *window_list
 
 void space_manager_move_window_to_space(uint64_t sid, struct window *window)
 {
+    if (workspace_rejects_bridged_window_operations() && scripting_addition_move_window_to_space(sid, window->id)) return;
+
     if (SLSPerformAsynchronousBridgedWindowManagementOperation) {
         CFArrayRef window_list_ref = cfarray_of_cfnumbers(&window->id, sizeof(uint32_t), 1, kCFNumberSInt32Type);
         Class cls = objc_getClass("SLSBridgedMoveWindowsToManagedSpaceOperation");
